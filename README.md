@@ -4,6 +4,8 @@
 
 **Forenza** is an offline-first Android prototype designed to assist officers during field drug testing by providing objective colour analysis, structured test records, and an auditable digital trail.
 
+Demo Video: https://youtu.be/iiRQ3NR5SGE
+
 > **SIH Problem Statement:** PS 26231 — Digital Companion for Field Drug Testing
 
 ---
