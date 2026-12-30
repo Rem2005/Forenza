@@ -11,6 +11,7 @@ class NewTestActivity : Activity() {
         setTheme(R.style.Theme_DrugRepo)
         val binding = ActivityNewTestBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        EdgeToEdgeInsets.applyStandard(this, binding.appBar.root, binding.contentScroll)
 
         binding.btnOpenCamera.setOnClickListener {
             startActivity(Intent(this, BadgeActivity::class.java))

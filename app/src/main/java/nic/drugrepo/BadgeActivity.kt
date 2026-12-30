@@ -27,6 +27,7 @@ class BadgeActivity : Activity() {
         setTheme(R.style.Theme_DrugRepo)
         val binding = ActivityBadgeBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        EdgeToEdgeInsets.applyStandard(this, binding.appBar.root, binding.contentScroll)
 
         binding.btnContinue.setOnClickListener {
             val badge = binding.etBadge.text.toString().trim()

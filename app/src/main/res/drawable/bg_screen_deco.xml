@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Screen backdrop: the laboratory band pinned to the bottom edge of a screen's content.
+    Drawn as a background, so it can never receive a touch or sit on top of a control - the
+    cards and buttons above it are opaque and simply cover it.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:gravity="bottom|center_horizontal"
+        android:height="132dp"
+        android:drawable="@drawable/deco_science_band" />
+</layer-list>

@@ -18,6 +18,7 @@ class RecordsActivity : Activity() {
         setTheme(R.style.Theme_DrugRepo)
         val binding = ActivityRecordsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        EdgeToEdgeInsets.applyStandard(this, binding.appBar.root, binding.contentContainer)
 
         Thread {
             try {

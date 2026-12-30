@@ -62,6 +62,7 @@ class ResultActivity : Activity() {
         setTheme(R.style.Theme_DrugRepo)
         val binding = ActivityResultBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        EdgeToEdgeInsets.applyStandard(this, binding.appBar.root, binding.contentScroll)
 
         val result = intent.getSerializableExtra("result") as? AnalysisResult ?: AnalysisResult(
             PresumptiveResult.INCONCLUSIVE,

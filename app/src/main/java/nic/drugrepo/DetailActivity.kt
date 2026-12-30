@@ -20,6 +20,7 @@ class DetailActivity : Activity() {
         setTheme(R.style.Theme_DrugRepo)
         val binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        EdgeToEdgeInsets.applyStandard(this, binding.appBar.root, binding.contentScroll)
 
         val recordId = intent.getStringExtra("record")
         val fallback = intent.getStringExtra("detail")

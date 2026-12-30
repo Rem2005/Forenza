@@ -1,23 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Spacing and sizing. Two rules hold everywhere: 16dp screen margins, and a 48dp minimum touch
-    target for anything interactive (accessibility basics, TODO.md Phase 2).
-
-    row_gap is the space between two label/value rows. It is separate from item_gap because a list
-    of rows needs a tight, even rhythm, while item_gap is the gap between unrelated blocks.
+    Shared spacing and sizing tokens. Every spacing value is a multiple of 4dp.
+    Screen padding is 16dp, interactive touch targets are at least 48dp,
+    cards use 16dp radius with 1dp border and 0dp elevation,
+    buttons are 52dp high with 12dp radius.
 -->
 <resources>
+    <dimen name="space_1">4dp</dimen>
+    <dimen name="space_2">8dp</dimen>
+    <dimen name="space_3">12dp</dimen>
+    <dimen name="space_4">16dp</dimen>
+    <dimen name="space_5">20dp</dimen>
+    <dimen name="space_6">24dp</dimen>
+    <dimen name="space_8">32dp</dimen>
+
     <dimen name="screen_margin">16dp</dimen>
-    <dimen name="section_gap">24dp</dimen>
+    <dimen name="section_gap">20dp</dimen>
     <dimen name="item_gap">8dp</dimen>
-    <dimen name="row_gap">2dp</dimen>
+    <dimen name="row_gap">8dp</dimen>
     <dimen name="card_gap">12dp</dimen>
 
-    <dimen name="card_radius">10dp</dimen>
+    <dimen name="card_radius">16dp</dimen>
+    <dimen name="card_stroke">1dp</dimen>
     <dimen name="card_padding">16dp</dimen>
-    <dimen name="button_radius">8dp</dimen>
+    <dimen name="card_elevation">0dp</dimen>
 
-    <dimen name="touch_target">48dp</dimen>
+    <dimen name="button_radius">12dp</dimen>
     <dimen name="button_height">52dp</dimen>
-    <dimen name="swatch_size">44dp</dimen>
+    <dimen name="input_height">52dp</dimen>
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="swatch_size">48dp</dimen>
+
+    <!-- Iconography: Material Symbols Outlined -->
+    <dimen name="icon_sm">20dp</dimen>
+    <dimen name="icon_md">20dp</dimen>
+    <dimen name="icon_lg">24dp</dimen>
+    <dimen name="hero_circle">64dp</dimen>
+    <dimen name="hero_icon">32dp</dimen>
+
+    <!-- Screen chrome -->
+    <dimen name="appbar_height">56dp</dimen>
+    <dimen name="step_node">40dp</dimen>
 </resources>

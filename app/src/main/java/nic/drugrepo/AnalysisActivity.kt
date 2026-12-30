@@ -16,6 +16,7 @@ class AnalysisActivity : Activity() {
         setTheme(R.style.Theme_DrugRepo)
         val binding = ActivityAnalysisBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        EdgeToEdgeInsets.applyStandard(this, binding.appBar.root, binding.contentContainer)
 
         val imagePath = intent.getStringExtra("image")
         val badgeId = intent.getStringExtra("badgeId") ?: "DEMO-0001"

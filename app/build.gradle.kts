@@ -69,6 +69,9 @@ dependencies {
     // it must be Keystore-wrapped in TODO Phase 1/6, not a literal in this build file.
     implementation(libs.sqlcipher.android)
 
+    // Material 3 XML components (buttons, cards, outlined inputs, ripples). No dynamic color.
+    implementation(libs.material)
+
     testImplementation(libs.junit)
 
     androidTestImplementation(libs.androidx.test.runner)

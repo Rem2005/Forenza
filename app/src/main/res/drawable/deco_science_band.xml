@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Laboratory background motif (bottom band).
+    Always rendered via ImageView with adjustViewBounds="true" so aspect ratio is locked and
+    the vector never stretches on any screen size.
+    Hexagons are mathematically regular (side length = 10, pointy-top: dx = 8.66, dy = 5).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="120dp"
+    android:viewportWidth="360"
+    android:viewportHeight="120">
+
+    <!-- Soft background waves -->
+    <path
+        android:fillColor="#E1EFF6"
+        android:fillAlpha="0.85"
+        android:pathData="M0,56 C72,30 136,78 216,58 C284,42 330,64 360,52 L360,120 L0,120 Z" />
+    <path
+        android:fillColor="#EAF1F5"
+        android:fillAlpha="0.9"
+        android:pathData="M0,84 C84,60 144,104 234,86 C300,72 340,92 360,82 L360,120 L0,120 Z" />
+
+    <!-- Regular hexagon cluster (left) -->
+    <!-- Hex 1 center (42, 62), r = 10 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M42,52 L50.66,57 L50.66,67 L42,72 L33.34,67 L33.34,57 Z"
+        android:strokeWidth="1.4"
+        android:strokeColor="#C2DAE6" />
+    <!-- Hex 2 center (59.32, 52), r = 10 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M59.32,42 L67.98,47 L67.98,57 L59.32,62 L50.66,57 L50.66,47 Z"
+        android:strokeWidth="1.4"
+        android:strokeColor="#C2DAE6" />
+    <!-- Hex 3 center (59.32, 72), r = 10 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M59.32,62 L67.98,67 L67.98,77 L59.32,82 L50.66,77 L50.66,67 Z"
+        android:strokeWidth="1.4"
+        android:strokeColor="#C2DAE6" />
+
+    <!-- Erlenmeyer flask outline (right) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M298,28 L298,50 L286,84 Q283,94 294,94 L322,94 Q333,94 330,84 L318,50 L318,28 Z"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round"
+        android:strokeColor="#B7D4E2" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M294,28 L322,28"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeColor="#B7D4E2" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M291,71 L325,71"
+        android:strokeWidth="1.3"
+        android:strokeColor="#B7D4E2" />
+</vector>

@@ -1,77 +1,131 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Records. The rows themselves are item_record.xml, inflated by RecordsActivity. This screen
-    only provides the container and the empty state.
-
-    fitsSystemWindows replaces this root's padding with the system bar insets, so the 16dp
-    screen margin lives on the inner container instead.
+    Records list. Full-bleed header pinned behind the status bar; clickable MaterialCardView rows.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    android:fitsSystemWindows="true"
     android:orientation="vertical">
 
+    <include
+        android:id="@+id/appBar"
+        layout="@layout/view_appbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="@dimen/screen_margin">
-
-    <TextView
-        android:id="@+id/tvBack"
-        style="@style/Text.BackLink"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:contentDescription="@string/common_back"
-        android:text="@string/common_back" />
-
-    <TextView
-        style="@style/Text.ScreenTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/item_gap"
-        android:text="Test Records" />
-
-    <TextView
-        style="@style/Text.Support"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="Saved on this device, in capture order." />
-
-    <ScrollView
-        android:id="@+id/listScroll"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="@dimen/section_gap"
-        android:layout_weight="1">
-
-        <LinearLayout
-            android:id="@+id/recordList"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical" />
-    </ScrollView>
-
-    <TextView
-        android:id="@+id/tvEmpty"
+        android:id="@+id/contentContainer"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:gravity="center"
-        android:padding="24dp"
-        android:text="No test records yet."
-        android:visibility="gone" />
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingTop="@dimen/space_1"
+        android:paddingEnd="@dimen/screen_margin"
+        android:paddingBottom="@dimen/space_4">
 
-    <Button
-        android:id="@+id/btnHome"
-        style="@style/Widget.Button.Secondary"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/button_height"
-        android:layout_marginTop="12dp"
-        android:text="Back to Home" />
+        <TextView
+            android:id="@+id/tvBack"
+            style="@style/Text.BackLink"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/common_back"
+            android:drawableStart="@drawable/ic_arrow_back"
+            android:drawableTint="@color/primary"
+            android:text="@string/back_label" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_2"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_hero_circle" />
+
+                <ImageView
+                    android:layout_width="@dimen/icon_lg"
+                    android:layout_height="@dimen/icon_lg"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_history"
+                    android:tint="@color/primary" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_3"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.ScreenTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Test Records" />
+
+                <TextView
+                    style="@style/Text.Support"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_1"
+                    android:text="Saved locally on this device" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/space_4"
+            android:layout_weight="1">
+
+            <ScrollView
+                android:id="@+id/listScroll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false">
+
+                <LinearLayout
+                    android:id="@+id/recordList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+
+            <TextView
+                android:id="@+id/tvEmpty"
+                style="@style/Text.Support"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:drawableTop="@drawable/ic_history"
+                android:drawablePadding="@dimen/space_3"
+                android:drawableTint="@color/text_secondary"
+                android:gravity="center"
+                android:padding="@dimen/space_6"
+                android:text="No test records yet."
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHome"
+            style="@style/Widget.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/space_3"
+            android:text="Back to Home"
+            app:icon="@drawable/ic_arrow_back" />
 
     </LinearLayout>
 </LinearLayout>

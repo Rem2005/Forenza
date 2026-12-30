@@ -39,9 +39,10 @@ class CameraActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setTheme(R.style.Theme_DrugRepo)
+        setTheme(R.style.Theme_DrugRepo_Camera)
         binding = ActivityCameraBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        EdgeToEdgeInsets.applyCamera(this, binding.tvStatus, binding.bottomControls)
 
         binding.btnCapture.isEnabled = false
         badgeId = intent.getStringExtra("badgeId") ?: "DEMO-0001"

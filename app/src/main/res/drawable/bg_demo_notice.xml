@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    The demonstration-mode notice. Same shape as bg_card, tinted with the demo colour rather than
-    the surface colour, so that a demonstration screen can never be mistaken for a field screen at
-    a glance: the warning itself is the visual difference, not just its wording.
+    Demonstration-mode notice. Same shape as bg_card, tinted amber rather than white, so a
+    demonstration screen can never be mistaken for a field screen at a glance: the warning
+    itself is the visual difference, not just its wording.
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">

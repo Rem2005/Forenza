@@ -35,6 +35,7 @@ class DemoModeActivity : Activity() {
         setTheme(R.style.Theme_DrugRepo)
         val binding = ActivityDemoBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        EdgeToEdgeInsets.applyStandard(this, binding.appBar.root, binding.contentScroll)
 
         // The same destination the field path reaches from NewTestActivity. Forwarding the profile
         // extra here is the only difference between the two, and it survives the badge stage because

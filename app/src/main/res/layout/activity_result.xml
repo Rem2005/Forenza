@@ -1,289 +1,451 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Result screen.
-
-    Seven cards in a fixed order, because an officer reads this in one direction: what happened,
-    whose test it was, what was measured, how the geometry came out, what the calibration state
-    is, what the result is allowed to claim, and what the record will be sealed with.
-
-    Every section header sits INSIDE its card, immediately above its own rows. That is the only way
-    the seven sections can look like seven sections rather than seven headings floating between
-    eight boxes, and it means one spacing rule governs the whole screen.
-
-    The result itself is the largest text on the screen and the colour swatch in COLOUR ANALYSIS is
-    the measured evidence behind it. Developer diagnostics are not here: sharpness and glare are
-    measured and stored in the record, and are shown on the record's own screen.
-
-    Two row shapes, no more. item_detail_row.xml carries short terms beside short terms; the long
-    values (a demonstration anchor label, a provenance paragraph, a 64-character hash) use
-    item_result_note.xml with the value on its own line. Both are inflated in code, so this layout
-    declares containers and section headings and nothing else.
+    Result screen. Seven flat bordered cards in reading order, wrapped pills that never clip,
+    and 52dp Material 3 buttons with centered icons.
 -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    android:fitsSystemWindows="true"
-    android:fillViewport="true">
+    android:orientation="vertical">
 
-    <LinearLayout
+    <include
+        android:id="@+id/appBar"
+        layout="@layout/view_appbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/screen_margin">
+        android:layout_height="wrap_content" />
 
-        <TextView
-            android:id="@+id/tvBack"
-            style="@style/Text.BackLink"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:contentDescription="@string/common_back"
-            android:text="@string/common_back" />
+    <ScrollView
+        android:id="@+id/contentScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
 
-        <!-- ============================ RESULT ============================ -->
-        <LinearLayout
-            style="@style/Widget.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/item_gap"
-            android:gravity="center_horizontal">
-
-            <TextView
-                style="@style/Text.SectionLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="RESULT" />
-
-            <TextView
-                android:id="@+id/tvResult"
-                style="@style/Text.ResultValue"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:gravity="center"
-                android:text="RESULT" />
-
-            <!-- Two pills, never one: which KIND of statement this is, and what it is worth. -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:orientation="horizontal">
+                android:orientation="vertical"
+                android:paddingStart="@dimen/screen_margin"
+                android:paddingTop="@dimen/space_1"
+                android:paddingEnd="@dimen/screen_margin"
+                android:paddingBottom="@dimen/space_6">
 
                 <TextView
-                    android:id="@+id/tvDemo"
-                    style="@style/Text.Pill"
+                    android:id="@+id/tvBack"
+                    style="@style/Text.BackLink"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_pill"
-                    android:text="DEMO ONLY"
-                    android:textColor="@color/demo_text" />
+                    android:contentDescription="@string/common_back"
+                    android:drawableStart="@drawable/ic_arrow_back"
+                    android:drawableTint="@color/primary"
+                    android:text="@string/back_label" />
 
-                <TextView
-                    android:id="@+id/tvDemoSecond"
-                    style="@style/Text.Pill"
-                    android:layout_width="wrap_content"
+                <!-- ============================ RESULT ============================ -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.Card"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/bg_pill"
-                    android:text="SYNTHETIC DEMONSTRATION"
-                    android:textColor="@color/demo_text" />
+                    android:layout_marginTop="@dimen/space_1">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:padding="@dimen/card_padding">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="@dimen/icon_sm"
+                                android:layout_height="@dimen/icon_sm"
+                                android:contentDescription="@null"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_fact_check"
+                                android:tint="@color/primary" />
+
+                            <TextView
+                                style="@style/Text.SectionLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_2"
+                                android:text="RESULT" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvResult"
+                            style="@style/Text.ResultValue"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2"
+                            android:gravity="center"
+                            android:text="RESULT" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_3"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvDemo"
+                                style="@style/Text.Pill"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_pill"
+                                android:gravity="center"
+                                android:text="DEMO ONLY"
+                                android:textColor="@color/demo_text" />
+
+                            <TextView
+                                android:id="@+id/tvDemoSecond"
+                                style="@style/Text.Pill"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/space_2"
+                                android:background="@drawable/bg_pill"
+                                android:gravity="center"
+                                android:text="SYNTHETIC DEMONSTRATION"
+                                android:textColor="@color/demo_text" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ========================= TEST INFORMATION ========================= -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/card_padding">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="@dimen/icon_sm"
+                                android:layout_height="@dimen/icon_sm"
+                                android:contentDescription="@null"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_info"
+                                android:tint="@color/primary" />
+
+                            <TextView
+                                style="@style/Text.SectionLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_2"
+                                android:text="TEST INFORMATION" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/rowsTestInfo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ========================== COLOUR ANALYSIS ========================= -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/card_padding">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="@dimen/icon_sm"
+                                android:layout_height="@dimen/icon_sm"
+                                android:contentDescription="@null"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_palette"
+                                android:tint="@color/primary" />
+
+                            <TextView
+                                style="@style/Text.SectionLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_2"
+                                android:text="COLOUR ANALYSIS" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/swatchRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_3"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:id="@+id/viewTestSwatch"
+                                android:layout_width="@dimen/swatch_size"
+                                android:layout_height="@dimen/swatch_size"
+                                android:background="@drawable/bg_swatch"
+                                android:contentDescription="@string/result_swatch_description" />
+
+                            <TextView
+                                style="@style/Text.Support"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_3"
+                                android:layout_weight="1"
+                                android:text="@string/result_swatch_caption" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/rowsColour"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ======================== CAPTURE & GEOMETRY ========================== -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/card_padding">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="@dimen/icon_sm"
+                                android:layout_height="@dimen/icon_sm"
+                                android:contentDescription="@null"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_camera"
+                                android:tint="@color/primary" />
+
+                            <TextView
+                                style="@style/Text.SectionLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_2"
+                                android:text="CAPTURE &amp; GEOMETRY" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/rowsGeometry"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ============================ CALIBRATION ============================ -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/card_padding">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="@dimen/icon_sm"
+                                android:layout_height="@dimen/icon_sm"
+                                android:contentDescription="@null"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_science"
+                                android:tint="@color/primary" />
+
+                            <TextView
+                                style="@style/Text.SectionLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_2"
+                                android:text="CALIBRATION" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/rowsCalibration"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2"
+                            android:orientation="vertical" />
+
+                        <TextView
+                            android:id="@+id/tvProvenanceToggle"
+                            style="@style/Text.BackLink"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_1"
+                            android:drawableEnd="@drawable/ic_keyboard_arrow_down"
+                            android:drawableTint="@color/primary"
+                            android:text="@string/result_show_provenance" />
+
+                        <TextView
+                            android:id="@+id/tvProvenance"
+                            style="@style/Text.Body"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingBottom="@dimen/space_2"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ==================== INTERPRETATION / SAFETY ========================= -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/card_padding">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="@dimen/icon_sm"
+                                android:layout_height="@dimen/icon_sm"
+                                android:contentDescription="@null"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_shield"
+                                android:tint="@color/primary" />
+
+                            <TextView
+                                style="@style/Text.SectionLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_2"
+                                android:text="INTERPRETATION / SAFETY" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/rowsInterpretation"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ========================= RECORD INTEGRITY ========================= -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/card_padding">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="@dimen/icon_sm"
+                                android:layout_height="@dimen/icon_sm"
+                                android:contentDescription="@null"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_lock"
+                                android:tint="@color/primary" />
+
+                            <TextView
+                                style="@style/Text.SectionLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_2"
+                                android:text="RECORD INTEGRITY" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/rowsIntegrity"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSave"
+                    style="@style/Widget.Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="@dimen/space_2"
+                    android:text="Save Record"
+                    app:icon="@drawable/ic_check" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnViewRecords"
+                    style="@style/Widget.Button.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="@dimen/space_3"
+                    android:text="View Test Records"
+                    app:icon="@drawable/ic_history" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHome"
+                    style="@style/Widget.Button.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="@dimen/space_3"
+                    android:text="Back to Home"
+                    app:icon="@drawable/ic_arrow_back" />
+
             </LinearLayout>
-        </LinearLayout>
-
-        <!-- ========================= TEST INFORMATION ========================= -->
-        <LinearLayout
-            style="@style/Widget.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <TextView
-                style="@style/Text.SectionLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="TEST INFORMATION" />
-
-            <LinearLayout
-                android:id="@+id/rowsTestInfo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/row_gap"
-                android:orientation="vertical" />
-        </LinearLayout>
-
-        <!-- ========================== COLOUR ANALYSIS ========================= -->
-        <LinearLayout
-            style="@style/Widget.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <TextView
-                style="@style/Text.SectionLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="COLOUR ANALYSIS" />
-
-            <!--
-                The measured colour, shown as a colour. Filled in code from the reaction region's
-                measured mean, so the swatch and the RGB row below it are the same measurement.
-                Hidden entirely when nothing was measured.
-            -->
-            <LinearLayout
-                android:id="@+id/swatchRow"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <View
-                    android:id="@+id/viewTestSwatch"
-                    android:layout_width="@dimen/swatch_size"
-                    android:layout_height="@dimen/swatch_size"
-                    android:background="@drawable/bg_swatch"
-                    android:contentDescription="@string/result_swatch_description" />
-
-                <TextView
-                    style="@style/Text.Support"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:text="@string/result_swatch_caption" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/rowsColour"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/item_gap"
-                android:orientation="vertical" />
-        </LinearLayout>
-
-        <!-- ======================== CAPTURE &amp; GEOMETRY ========================== -->
-        <LinearLayout
-            style="@style/Widget.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <TextView
-                style="@style/Text.SectionLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="CAPTURE &amp; GEOMETRY" />
-
-            <LinearLayout
-                android:id="@+id/rowsGeometry"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/row_gap"
-                android:orientation="vertical" />
-        </LinearLayout>
-
-        <!-- ============================ CALIBRATION ============================ -->
-        <LinearLayout
-            style="@style/Widget.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <TextView
-                style="@style/Text.SectionLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="CALIBRATION" />
-
-            <LinearLayout
-                android:id="@+id/rowsCalibration"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/row_gap"
-                android:orientation="vertical" />
-
-            <!--
-                Provenance is kept in full, but out of the primary read. The calibration rows above
-                say what state the colour numbers are in; this is the several-hundred-character
-                statement of where the reference data came from, which matters on review and is
-                noise while an officer is reading an outcome. Collapsed by default, one tap away,
-                and it is not a new section - it lives inside CALIBRATION, which is where it belongs.
-            -->
-            <TextView
-                android:id="@+id/tvProvenanceToggle"
-                style="@style/Text.BackLink"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/result_show_provenance" />
-
-            <TextView
-                android:id="@+id/tvProvenance"
-                style="@style/Text.Body"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingBottom="6dp"
-                android:visibility="gone" />
-        </LinearLayout>
-
-        <!-- ==================== INTERPRETATION / SAFETY ========================= -->
-        <LinearLayout
-            style="@style/Widget.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <TextView
-                style="@style/Text.SectionLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="INTERPRETATION / SAFETY" />
-
-            <LinearLayout
-                android:id="@+id/rowsInterpretation"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/item_gap"
-                android:orientation="vertical" />
-        </LinearLayout>
-
-        <!-- ========================= RECORD INTEGRITY ========================= -->
-        <LinearLayout
-            style="@style/Widget.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <TextView
-                style="@style/Text.SectionLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="RECORD INTEGRITY" />
-
-            <LinearLayout
-                android:id="@+id/rowsIntegrity"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/row_gap"
-                android:orientation="vertical" />
-        </LinearLayout>
-
-        <Button
-            android:id="@+id/btnSave"
-            style="@style/Widget.Button.Primary"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/button_height"
-            android:text="Save Record" />
-
-        <Button
-            android:id="@+id/btnViewRecords"
-            style="@style/Widget.Button.Secondary"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/button_height"
-            android:layout_marginTop="@dimen/item_gap"
-            android:text="View Test Records" />
-
-        <Button
-            android:id="@+id/btnHome"
-            style="@style/Widget.Button.Secondary"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/button_height"
-            android:layout_marginTop="@dimen/item_gap"
-            android:text="Back to Home" />
-
-    </LinearLayout>
-</ScrollView>
+    </ScrollView>
+</LinearLayout>

@@ -1,10 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    TODO.md Phase 2 task 1 (officer entry screen) replaces this placeholder.
-    Deliberately inert: it exists so ViewBinding has something to generate and the
-    launcher activity is verifiable in TODO.md Phase 0.
--->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/black" />
+    android:background="@color/primary_dark"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/ic_science"
+        android:tint="@color/on_primary" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:letterSpacing="0.16"
+        android:text="FORENZA"
+        android:textColor="@color/on_primary"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+</LinearLayout>

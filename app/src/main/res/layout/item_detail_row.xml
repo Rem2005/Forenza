@@ -1,34 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    One label/value row: a muted term on the left, the answer on the right.
-
-    The value carries more width than the label because the labels are short and the values are
-    numbers and names - and because a value that has to wrap is far harder to read when it wraps
-    right-aligned. Values are left-aligned in their own column so a stack of them lines up and can
-    be compared down the screen.
-
-    Values too long for this shape (a hash, a UUID, a provenance sentence) use item_result_note.xml,
-    which puts the value on its own full-width line. The ids match so one fill routine serves both.
--->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/Widget.Row"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:baselineAligned="true"
+    android:gravity="top">
 
     <TextView
         android:id="@+id/tvRowLabel"
         style="@style/Text.RowLabel"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1" />
+        android:layout_weight="0.8" />
 
     <TextView
         android:id="@+id/tvRowValue"
         style="@style/Text.RowValue"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_weight="1.35"
+        android:layout_marginStart="@dimen/space_3"
+        android:layout_weight="1.6"
         android:gravity="start" />
 
 </LinearLayout>

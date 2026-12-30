@@ -17,6 +17,7 @@ class HomeActivity : Activity() {
         setTheme(R.style.Theme_DrugRepo)
         val binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        EdgeToEdgeInsets.applyStandard(this, binding.appBar.root, binding.contentScroll)
 
         binding.btnNewTest.setOnClickListener {
             startActivity(Intent(this, NewTestActivity::class.java))
